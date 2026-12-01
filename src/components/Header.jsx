@@ -26,8 +26,14 @@ export default function Header({ tab, onTab, providers, onOpenSettings, onOpenHi
         </div>
         <div className="header__right">
           {missing.length > 0 && (
-            <button type="button" className="header-warn" onClick={onOpenSettings} style={{ border: 0, cursor: 'pointer' }}>
-              Credencial pendiente: {missing.join(' y ')}
+            <button
+              type="button"
+              className="header-warn"
+              onClick={onOpenSettings}
+              title={`Credencial pendiente: ${missing.join(' y ')}. Regístrala en Ajustes.`}
+              aria-label={`Credencial pendiente: ${missing.join(' y ')}. Abrir Ajustes.`}
+            >
+              Credenciales
             </button>
           )}
           <button type="button" className="header-link" onClick={onOpenHistory}>Historial</button>

@@ -75,19 +75,20 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* ---------- Header ---------- */
 .header { background: var(--navy); color: #fff; position: sticky; top: 0; z-index: 5; }
 .header__inner {
-  max-width: 1200px; margin: 0 auto; padding: 0 28px; min-height: 68px;
-  display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between;
+  max-width: 1360px; margin: 0 auto; padding: 0 28px; min-height: 68px;
+  display: flex; flex-wrap: nowrap; gap: 16px; align-items: center; justify-content: space-between;
 }
-.header__left { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; }
+.header__left { display: flex; flex-wrap: nowrap; gap: 8px 28px; align-items: center; flex: 1 1 auto; min-width: 0; }
 .header__brand { display: flex; gap: 14px; align-items: center; }
 .header__logo { height: 20px; width: auto; display: block; filter: brightness(0) invert(1); }
 .header__sep { width: 1px; height: 20px; background: rgba(255, 255, 255, 0.28); }
 .header__name { font-family: var(--display); font-weight: 500; font-size: 15px; }
-.header__right { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.tabs { display: flex; flex-wrap: wrap; }
+.header__right { display: flex; flex-wrap: nowrap; gap: 8px; align-items: center; flex: none; }
+.tabs { display: flex; flex-wrap: nowrap; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
 .tab {
   min-height: 68px; padding: 0 14px; border: 0; border-bottom: 2px solid transparent; background: transparent;
-  color: #C9D0E0; font-size: 14px; font-weight: 500; cursor: pointer;
+  color: #C9D0E0; font-size: 14px; font-weight: 500; cursor: pointer; white-space: nowrap; flex: none;
 }
 .tab:hover { color: #fff; }
 .tab[aria-selected='true'] { color: #fff; font-weight: 600; border-bottom-color: var(--accent); }
@@ -100,7 +101,19 @@ button, input, select, textarea { font: inherit; color: inherit; }
   width: 40px; height: 40px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.28); background: transparent;
   color: #fff; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
 }
-.header-warn { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: #3A1E1E; color: #FFC9C9; font-size: 13px; font-weight: 600; }
+.header-warn { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 12px; border: 1px solid rgba(255, 201, 201, 0.35); border-radius: 999px; background: rgba(255, 201, 201, 0.08); color: #FFD9D9; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.header-warn::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #FF6B6B; flex: none; }
+.header-warn:hover { background: rgba(255, 201, 201, 0.16); }
+/* The logo is enough to identify the lab when the bar gets tight. */
+@media (max-width: 1399px) {
+  .header__sep, .header__name { display: none; }
+}
+/* Small screens: let the bar stack instead of scrolling the tabs. */
+@media (max-width: 899px) {
+  .header__inner { flex-wrap: wrap; padding-top: 4px; padding-bottom: 4px; }
+  .header__left { flex-wrap: wrap; }
+  .tabs { flex-wrap: wrap; overflow: visible; }
+}
 .status {
   display: inline-flex; gap: 14px; align-items: center; min-height: 44px; padding: 0 16px;
   border: 1px solid var(--line-2); border-radius: var(--radius); font-size: 13px; font-weight: 600;
