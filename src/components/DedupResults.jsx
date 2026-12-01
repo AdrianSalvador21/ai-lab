@@ -75,6 +75,7 @@ export default function DedupResults({ plan, rows, summary, runs, view, openCase
               <tr><td className="soft">Consultas</td>{methods.map((id) => <td key={id}>{id === 'java' ? 0 : summary[id].calls}</td>)}</tr>
               <tr><td className="soft">Tiempo promedio</td>{methods.map((id) => <td key={id}>{fmtMs(summary[id].latency)}</td>)}</tr>
               <tr><td className="soft">Tokens de entrada</td>{methods.map((id) => <td key={id}>{id === 'java' ? '—' : fmtTokens(sumUsage(runs, id, 'inputTokens'))}{id === 'openai' ? ` (${fmtTokens(sumUsage(runs, id, 'cachedTokens'))} en caché)` : ''}</td>)}</tr>
+              <tr><td className="soft">Tokens de salida</td>{methods.map((id) => <td key={id}>{id === 'java' ? '—' : fmtTokens(sumUsage(runs, id, 'outputTokens'))}{id === 'jev' ? ' (sin costo)' : ''}</td>)}</tr>
               <tr><td className="soft">Costo total</td>{methods.map((id) => <td key={id}>{id === 'java' ? '$0' : money(summary[id].cost)}</td>)}</tr>
               <tr><td className="soft">Falsos positivos · falsos negativos</td>{methods.map((id) => <td key={id}>{summary[id].fp + summary[id].wrong} · {summary[id].fn}</td>)}</tr>
               <tr><td className="soft">Respuesta distinta al repetir · consultas fallidas</td>{methods.map((id) => <td key={id}>{id === 'java' ? 'no aplica' : `${summary[id].unstable} · ${summary[id].failed}`}</td>)}</tr>
