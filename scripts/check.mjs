@@ -21,7 +21,8 @@ import {
   pdfNormalize, findEmails, lookupByEmail, checkWithJava, jevPool, buildJevDedupRequest, buildExtractionRequest,
   parseExtraction, ruleOnExtraction, openaiCost, jevCost, findEmailsSplitPipes, runDedup, JEV_QUESTION_VERSION,
 } from '../src/lib/dedup.js';
-import { buildEntry, entryToState, importJson, savedExtractions, loadHistory } from '../src/lib/dedup-history.js';
+import { buildEntry, entryToState, importJson, savedExtractions, loadHistory, withExample, EXAMPLE_ENTRY, isExample } from '../src/lib/dedup-history.js';
+import { perCase, summarize } from '../src/lib/dedup-aggregate.js';
 import { verdict, project } from '../src/lib/dedup-aggregate.js';
 import { resolveTarget, pickKey } from '../api/_proxy-core.js';
 
@@ -405,6 +406,23 @@ check('proxy: the viewer key wins over the server key; malformed keys are ignore
   assert.equal(pickKey('openai', '', { OPENAI_API_KEY: 'sk-server' }), 'sk-server');
   assert.equal(pickKey('jev', 'bad key x', { TYPESAFE_API_KEY: 'tk' }), 'tk');
   assert.equal(pickKey('jev', undefined, {}), null);
+});
+
+check('reference evaluation: complete, current, and usable without keys', () => {
+  assert.ok(isExample(EXAMPLE_ENTRY));
+  assert.equal(EXAMPLE_ENTRY.cases.length, 12);
+  for (const c of EXAMPLE_ENTRY.cases) assert.equal(c.text, byId[c.id].text, c.id); // same CV texts as the lab
+  const state = entryToState(EXAMPLE_ENTRY);
+  assert.equal(state.plan.example, true);
+  const rows = perCase({ cases: state.plan.cases, java: state.java, runs: state.runs });
+  const s = summarize({ rows, runs: state.runs, attempts: state.plan.attempts });
+  assert.deepEqual([s.java.ok, s.jev.ok, s.openai.ok], [9, 12, 12]);
+  assert.equal(EXAMPLE_ENTRY.runs.filter((r) => r.provider === 'openai' && r.raw).length, 0);
+  assert.ok(!/sk-[A-Za-z0-9_-]{16,}/.test(JSON.stringify(EXAMPLE_ENTRY)), 'no keys in the bundled example');
+  assert.equal(Object.keys(savedExtractions(withExample([]), DEDUP_CASES)).length, 12); // "Reutilizar resultado guardado" without an OpenAI key
+  assert.equal(withExample([EXAMPLE_ENTRY]).length, 1);
+  assert.equal(withExample([{ ...EXAMPLE_ENTRY, id: EXAMPLE_ENTRY.originalId, example: undefined }]).length, 1); // the original run isn't listed twice
+  assert.equal(isExample(importJson(JSON.parse(JSON.stringify(EXAMPLE_ENTRY)))), false); // a re-import is an ordinary entry
 });
 
 let failed = 0;

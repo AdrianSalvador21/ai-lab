@@ -129,3 +129,16 @@ The lab can be deployed as a static Vite build plus one serverless function, **w
 - `.vercelignore` excludes `.env*`, `node_modules` and `dist`, so local keys are never uploaded. Leave `OPENAI_API_KEY` / `TYPESAFE_API_KEY` unset in the Vercel project, unless you deliberately want to pay for every visitor.
 - **Deploy.** From `tools/ai-scoring-lab/`, run `vercel` (preview) or `vercel --prod`. Framework: Vite, build `vite build`, output `dist`; `vercel.json` already sets them. The function allows up to 60 s per call, which covers the gpt-4.1 extraction (about 5 s).
 - **Browser history is per device.** Evaluation history and viewer keys are not shared between devices or visitors.
+
+## Reference evaluation (no credentials needed)
+
+`src/lib/dedup-example.js` bundles a real duplicates run of the 12 CVs. It ran on 2026-12-01 00:57 UTC with Java text validation, Jev questions v2 with the corrected regex, and the live OpenAI gpt-4.1 extraction. Results: 9/12, 12/12 and 12/12.
+
+- **Where it shows.** It appears for every visitor:
+  - in **Historial**, marked "Evaluación de referencia", where it can't be deleted but can be exported;
+  - in **Inicio** ("Ver resultados") and in the duplicates configuration ("Ver evaluación de referencia");
+  - at the shareable link **`?ejemplo=duplicados`**, which also has a "Copiar enlace" button.
+- **What works.** Results, case analyses and the impact calculator all work as for a viewer's own run.
+- **OpenAI without a key.** Its OpenAI extractions feed "Reutilizar resultado guardado", so anyone with only a Jev key can still compare against OpenAI.
+- **Trimmed.** OpenAI raw responses were removed from the bundled copy; the parsed profile stays.
+- **Replacing it.** Export a new run from the lab, then regenerate the file with the same shape. Keep `example: true` and set `originalId` to the run's own id, so the browser that made it doesn't list it twice. Then run `npm run check`.

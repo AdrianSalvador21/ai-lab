@@ -2,6 +2,13 @@
 // Every access is wrapped: storage can be blocked or full, and the lab must keep working without it.
 import { DEDUP_BASE, DEDUP_CASES } from './dedup-data.js';
 import { SOURCE_COMMIT } from './extraction-source.js';
+import EXAMPLE from './dedup-example.js';
+
+// The bundled reference evaluation: always listed after the viewer's own, never stored nor deletable.
+export const EXAMPLE_ENTRY = EXAMPLE;
+export const isExample = (entry) => entry?.example === true;
+// The browser where the reference run was made also has it as its own entry (originalId): it's shown once.
+export const withExample = (list) => [...list.filter((e) => e.id !== EXAMPLE.id && e.id !== EXAMPLE.originalId), EXAMPLE_ENTRY];
 
 const KEY = 'scoring-lab:dedup-history:v1';
 export const HISTORY_MAX = 25;
@@ -36,6 +43,7 @@ function write(list) {
 }
 
 export function saveEntry(entry) {
+  if (isExample(entry)) return { ok: true, list: loadHistory(), saved: true };
   const result = write([entry, ...loadHistory().filter((e) => e.id !== entry.id)]);
   return { ...result, saved: result.list.some((e) => e.id === entry.id) };
 }
@@ -75,6 +83,7 @@ export function entryToState(entry) {
       calls: 0,
       savedId: entry.id,
       savedAt: entry.savedAt,
+      example: isExample(entry),
       sourceCommit: entry.sourceCommit,
     },
     java: entry.java ?? {},
@@ -85,7 +94,9 @@ export function entryToState(entry) {
 // Accepts an entry downloaded from the lab (version 1) or the first export format (2026-11-30: exportedAt + cases[].java).
 export function importJson(data) {
   if (data?.version === ENTRY_VERSION && Array.isArray(data.cases) && Array.isArray(data.runs)) {
-    return { ...data, id: data.id ?? `run-${Date.now().toString(36)}` };
+    // A re-imported export of the reference evaluation becomes an ordinary entry.
+    const { example, ...rest } = data;
+    return { ...rest, id: example || !data.id ? `import-${Date.now().toString(36)}` : data.id };
   }
   if (data?.exportedAt && Array.isArray(data.cases) && Array.isArray(data.runs)) {
     const cases = data.cases.map((c) => {

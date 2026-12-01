@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import { perCase, summarize } from '../lib/dedup-aggregate.js';
-import { deleteEntry, downloadEntry, importJson, saveEntry, HISTORY_MAX } from '../lib/dedup-history.js';
+import { deleteEntry, downloadEntry, importJson, saveEntry, withExample, isExample, HISTORY_MAX } from '../lib/dedup-history.js';
 import { fmtCost } from '../lib/format.js';
 import { fmtDate } from './DedupShared.jsx';
 
@@ -14,7 +14,7 @@ export default function DedupHistory({ history, onHistory, onOpen, onBack, onNew
 
   const rows = useMemo(
     () =>
-      history.map((entry) => {
+      withExample(history).map((entry) => {
         const cases = perCase({ cases: entry.cases, java: entry.java ?? {}, runs: entry.runs ?? [] });
         return { entry, summary: summarize({ rows: cases, runs: entry.runs ?? [], attempts: entry.settings.attempts }) };
       }),
@@ -93,6 +93,7 @@ export default function DedupHistory({ history, onHistory, onOpen, onBack, onNew
                         <div>{fmtDate(entry.savedAt)}</div>
                         {entry.stopped && <div style={{ fontSize: 12, color: 'var(--warn)' }}>Detenida antes de finalizar</div>}
                         {entry.id.startsWith('import-') && <div className="muted" style={{ fontSize: 12 }}>Importada</div>}
+                        {isExample(entry) && <span className="tag tag--jev" style={{ display: 'inline-block', marginTop: 4 }}>Evaluación de referencia</span>}
                       </td>
                       <td style={{ fontSize: 13, whiteSpace: 'normal', minWidth: 220 }}>
                         <div>{entry.cases.length} CVs · {s.attempts} {s.attempts === 1 ? 'ejecución' : 'ejecuciones'} · validación por texto: {s.nameMode === 'phrase' ? 'frase exacta' : 'todas las palabras'}</div>
@@ -109,7 +110,7 @@ export default function DedupHistory({ history, onHistory, onOpen, onBack, onNew
                         <span className="actions" style={{ flexWrap: 'nowrap' }}>
                           <button type="button" className="btn" onClick={() => onOpen(entry)}>Ver</button>
                           <button type="button" className="btn btn--ghost" aria-label="Exportar JSON" onClick={() => downloadEntry(entry)}>↓</button>
-                          {confirmId === entry.id ? (
+                          {isExample(entry) ? null : confirmId === entry.id ? (
                             <button type="button" className="btn btn--danger" onClick={() => { onHistory(deleteEntry(entry.id)); setConfirmId(null); }}>Confirmar</button>
                           ) : (
                             <button type="button" className="btn btn--ghost" onClick={() => setConfirmId(entry.id)}>Eliminar</button>

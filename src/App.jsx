@@ -19,6 +19,7 @@ import { getUserKey, onKeysChange } from './lib/keys.js';
 
 // Booleans injected by vite.config.js `define` (whether the server has each key); never the keys themselves.
 const SERVER_KEYS = { openai: __OPENAI_CONFIGURED__, jev: __JEV_CONFIGURED__ };
+const EXAMPLE_FROM_URL = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('ejemplo') === 'duplicados';
 
 // A provider is usable when the server has its key (local .env.local) or the viewer entered one in Ajustes.
 function useConfigured() {
@@ -44,8 +45,10 @@ const DEFAULT_SETTINGS = {
 
 export default function App() {
   const CONFIGURED = useConfigured();
-  const [tab, setTab] = useState('home');
+  // A shared link ?ejemplo=duplicados opens the bundled reference evaluation directly.
+  const [tab, setTab] = useState(() => (EXAMPLE_FROM_URL ? 'dedup' : 'home'));
   const [historyRequest, setHistoryRequest] = useState(0);
+  const [exampleRequest, setExampleRequest] = useState(EXAMPLE_FROM_URL ? 1 : 0);
   const [data, setData] = useState(DEFAULT_DATA);
   const [settings, setSettings] = useState(DEFAULT_SETTINGS);
   const [models, setModels] = useState({ status: CONFIGURED.openai ? 'loading' : 'off', list: [] });
@@ -188,6 +191,7 @@ export default function App() {
         tab={tab}
         onTab={(next) => {
           setTab(next);
+          if (window.location.search) window.history.replaceState(null, '', window.location.pathname);
           window.scrollTo(0, 0);
         }}
         providers={CONFIGURED}
@@ -199,7 +203,12 @@ export default function App() {
         }}
       />
 
-      {tab === 'home' && <Home onNavigate={(next) => { setTab(next); window.scrollTo(0, 0); }} />}
+      {tab === 'home' && (
+        <Home
+          onNavigate={(next) => { setTab(next); window.scrollTo(0, 0); }}
+          onOpenExample={() => { setTab('dedup'); setExampleRequest((n) => n + 1); window.scrollTo(0, 0); }}
+        />
+      )}
 
       {tab === 'compare' && running && plan && (
         <RunningView plan={plan} runs={runs} current={current} elapsedMs={now - startedAt} agg={agg} onStop={stop} />
@@ -254,7 +263,7 @@ export default function App() {
 
       {/* Kept mounted so a running comparison and its results survive switching tabs. */}
       <div hidden={tab !== 'dedup'}>
-        <DedupLab configured={CONFIGURED} jevModel={settings.jev.model} historyRequest={historyRequest} />
+        <DedupLab configured={CONFIGURED} jevModel={settings.jev.model} historyRequest={historyRequest} exampleRequest={exampleRequest} />
       </div>
 
       <SettingsDialog

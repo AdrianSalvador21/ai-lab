@@ -30,7 +30,7 @@ export default function DedupResults({ plan, rows, summary, runs, view, openCase
     <main className="results">
       <section className="stack" style={{ gap: 14 }}>
         <span className="crumbs">
-          Detección de duplicados · Resultados{plan.savedAt ? ` · evaluación del ${fmtDate(plan.savedAt)}` : ''}
+          Detección de duplicados · {plan.example ? 'Evaluación de referencia' : 'Resultados'}{plan.savedAt ? ` · evaluación del ${fmtDate(plan.savedAt)}` : ''}
         </span>
         <h1 className="title-hero">Resumen de resultados</h1>
         <p className="lead">
@@ -50,6 +50,8 @@ export default function DedupResults({ plan, rows, summary, runs, view, openCase
       </section>
 
       {saveNote && <div className="alert" role="alert"><span>{saveNote}</span></div>}
+
+      {plan.example && <ExampleNote />}
 
       <section className="stack" style={{ gap: 14 }} aria-labelledby="score-title">
         <h2 id="score-title" className="section__title">Precisión por método</h2>
@@ -81,6 +83,36 @@ export default function DedupResults({ plan, rows, summary, runs, view, openCase
         </div>
       </details>
     </main>
+  );
+}
+
+// Shareable link to this view: the reference evaluation opens directly at ?ejemplo=duplicados.
+export const EXAMPLE_LINK_PARAM = 'ejemplo=duplicados';
+
+function ExampleNote() {
+  const [copied, setCopied] = useState(null);
+  const link = `${window.location.origin}${window.location.pathname}?${EXAMPLE_LINK_PARAM}`;
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(link);
+      setCopied('Enlace copiado.');
+    } catch {
+      setCopied(`Copia este enlace: ${link}`);
+    }
+  };
+  return (
+    <div className="note-blue" style={{ alignItems: 'center', flexWrap: 'wrap', justifyContent: 'space-between', gap: 12 }}>
+      <span className="stack" style={{ gap: 4, flex: '1 1 520px' }}>
+        <strong style={{ fontFamily: 'var(--display)', fontWeight: 600 }}>Evaluación de referencia incluida en el laboratorio</strong>
+        <span>
+          Ejecución real de los 12 CVs de prueba con los tres métodos. Todos los resultados y análisis de caso se pueden consultar sin credenciales;
+          para ejecutar una evaluación propia, registra tus credenciales en Ajustes. Las extracciones de OpenAI de esta evaluación también están
+          disponibles en "Reutilizar resultado guardado".
+        </span>
+        {copied && <span style={{ fontWeight: 600 }}>{copied}</span>}
+      </span>
+      <button type="button" className="btn" onClick={copy}>Copiar enlace</button>
+    </div>
   );
 }
 

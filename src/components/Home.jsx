@@ -1,5 +1,5 @@
 // Inicio: context before configuration — what each exercise measures and which methods take part.
-export default function Home({ onNavigate }) {
+export default function Home({ onNavigate, onOpenExample }) {
   return (
     <main className="page" style={{ paddingTop: 56, gap: 40 }}>
       <section className="stack" style={{ gap: 14, maxWidth: 860 }}>
@@ -54,6 +54,14 @@ export default function Home({ onNavigate }) {
             Iniciar evaluación <Arrow />
           </span>
         </button>
+      </div>
+
+      <div className="bar-strip">
+        <span className="stack" style={{ gap: 2 }}>
+          <strong style={{ fontFamily: 'var(--display)', fontWeight: 600 }}>Evaluación de referencia · Detección de duplicados</strong>
+          <span className="soft" style={{ fontSize: 15 }}>Ejecución real de los 12 CVs de prueba con los tres métodos, consultable sin credenciales.</span>
+        </span>
+        <button type="button" className="btn btn--primary" onClick={onOpenExample}>Ver resultados</button>
       </div>
 
       <section className="stack" style={{ gap: 16 }} aria-labelledby="methods-title">

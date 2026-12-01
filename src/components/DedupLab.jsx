@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { DEDUP_BASE, DEDUP_CASES } from '../lib/dedup-data.js';
 import { runDedup, jevPool, estimateExtraction, estimateJev, fullName, EXTRACTION_MODEL, JEV_QUESTION_VERSION } from '../lib/dedup.js';
-import { loadHistory, saveEntry, buildEntry, entryToState, savedExtractions, HISTORY_MAX } from '../lib/dedup-history.js';
+import { loadHistory, saveEntry, buildEntry, entryToState, savedExtractions, withExample, EXAMPLE_ENTRY, HISTORY_MAX } from '../lib/dedup-history.js';
 import { perCase, summarize } from '../lib/dedup-aggregate.js';
 import { fmtCost, formatElapsed } from '../lib/format.js';
 import DedupResults from './DedupResults.jsx';
@@ -21,7 +21,7 @@ const DEFAULTS = {
 const money = (v) => (v === 0 ? '$0' : v < 0.0001 ? '< $0.0001' : fmtCost(v));
 
 // Detección de duplicados: validation by text (Java), Jev and the current OpenAI extraction on synthetic CVs.
-export default function DedupLab({ configured, jevModel, historyRequest = 0 }) {
+export default function DedupLab({ configured, jevModel, historyRequest = 0, exampleRequest = 0 }) {
   const [settings, setSettings] = useState(DEFAULTS);
   const [plan, setPlan] = useState(null);
   const [java, setJava] = useState({});
@@ -32,6 +32,8 @@ export default function DedupLab({ configured, jevModel, historyRequest = 0 }) {
   const [now, setNow] = useState(0);
   const [view, setView] = useState('setup'); // setup | results | case | history
   const [history, setHistory] = useState(() => loadHistory());
+  // The viewer's own evaluations plus the bundled reference evaluation.
+  const allHistory = useMemo(() => withExample(history), [history]);
   const [saveNote, setSaveNote] = useState(null);
   const [openCaseId, setOpenCaseId] = useState(null);
   const abortRef = useRef(null);
@@ -46,10 +48,14 @@ export default function DedupLab({ configured, jevModel, historyRequest = 0 }) {
   useEffect(() => {
     if (historyRequest > 0 && !running) setView('history');
   }, [historyRequest]); // eslint-disable-line react-hooks/exhaustive-deps
+  // "Ver evaluación de referencia" (Inicio, setup) and the shared link ?ejemplo=duplicados.
+  useEffect(() => {
+    if (exampleRequest > 0 && !running) openEntry(EXAMPLE_ENTRY);
+  }, [exampleRequest]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const useJev = configured.jev && settings.useJev;
   const selected = useMemo(() => DEDUP_CASES.filter((c) => settings.selectedCaseIds.includes(c.id)), [settings.selectedCaseIds]);
-  const saved = useMemo(() => savedExtractions(history, selected), [history, selected]);
+  const saved = useMemo(() => savedExtractions(allHistory, selected), [allHistory, selected]);
   const savedCount = Object.keys(saved).length;
   // "Reutilizar resultado guardado" needs no key: it never calls OpenAI.
   const openaiMode = settings.openaiMode === 'reuse' ? (savedCount ? 'reuse' : 'off') : settings.openaiMode === 'query' && !configured.openai ? 'off' : settings.openaiMode;
@@ -124,9 +130,7 @@ export default function DedupLab({ configured, jevModel, historyRequest = 0 }) {
   const rows = useMemo(() => (plan ? perCase({ cases: plan.cases, java, runs }) : []), [plan, java, runs]);
   const summary = useMemo(() => (plan ? summarize({ rows, runs, attempts: plan.attempts }) : null), [plan, rows, runs]);
 
-  if (running && plan) return <Running plan={plan} runs={runs} current={current} elapsedMs={now - startedAt} onStop={() => abortRef.current?.abort()} />;
-
-  const openEntry = (entry) => {
+  function openEntry(entry) {
     const state = entryToState(entry);
     setPlan(state.plan);
     setJava(state.java);
@@ -134,7 +138,9 @@ export default function DedupLab({ configured, jevModel, historyRequest = 0 }) {
     setSaveNote(null);
     setView('results');
     window.scrollTo(0, 0);
-  };
+  }
+
+  if (running && plan) return <Running plan={plan} runs={runs} current={current} elapsedMs={now - startedAt} onStop={() => abortRef.current?.abort()} />;
 
   if (view === 'history') {
     return <DedupHistory history={history} onHistory={setHistory} onOpen={openEntry} onBack={() => setView(plan ? 'results' : 'setup')} onNew={() => setView('setup')} />;
@@ -144,7 +150,7 @@ export default function DedupLab({ configured, jevModel, historyRequest = 0 }) {
     return (
       <DedupResults
         saveNote={saveNote}
-        historyCount={history.length}
+        historyCount={allHistory.length}
         onHistory={() => setView('history')}
         plan={plan}
         rows={rows}
@@ -195,18 +201,18 @@ export default function DedupLab({ configured, jevModel, historyRequest = 0 }) {
         <li><span className="flow__n flow__n--accent">3</span>Si el candidato existe, se omite la extracción con OpenAI y se evita su costo.</li>
       </ol>
 
-      {(plan || history.length > 0) && (
-        <div className="bar-strip">
-          <span className="soft">
-            {plan ? `Última evaluación: ${plan.cases.length} CVs · ${plan.attempts} ${plan.attempts === 1 ? 'ejecución' : 'ejecuciones'}. ` : ''}
-            {history.length} {history.length === 1 ? 'evaluación guardada' : 'evaluaciones guardadas'} en este navegador (máximo {HISTORY_MAX}).
-          </span>
-          <span className="actions">
-            {plan && <button type="button" className="btn" onClick={() => setView('results')}>Ver la última</button>}
-            <button type="button" className="btn" onClick={() => setView('history')}>Historial</button>
-          </span>
-        </div>
-      )}
+      <div className="bar-strip">
+        <span className="soft">
+          {plan && !plan.example ? `Última evaluación: ${plan.cases.length} CVs · ${plan.attempts} ${plan.attempts === 1 ? 'ejecución' : 'ejecuciones'}. ` : ''}
+          Evaluación de referencia disponible: ejecución real de los {EXAMPLE_ENTRY.cases.length} CVs, consultable sin credenciales.
+          {allHistory.length > 1 && ` ${allHistory.length - 1} ${allHistory.length === 2 ? 'evaluación propia guardada' : 'evaluaciones propias guardadas'} en este navegador (máximo ${HISTORY_MAX}).`}
+        </span>
+        <span className="actions">
+          {plan && !plan.example && <button type="button" className="btn" onClick={() => setView('results')}>Ver la última</button>}
+          <button type="button" className="btn btn--primary" onClick={() => openEntry(EXAMPLE_ENTRY)}>Ver evaluación de referencia</button>
+          <button type="button" className="btn" onClick={() => setView('history')}>Historial</button>
+        </span>
+      </div>
 
       <section className="panel" aria-labelledby="cases-title">
         <div className="panel__head">
