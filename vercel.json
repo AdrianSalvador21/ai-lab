@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "vite build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/api/openai/:path*", "destination": "/api/proxy?provider=openai&path=:path*" },
+    { "source": "/api/jev/:path*", "destination": "/api/proxy?provider=jev&path=:path*" }
+  ],
+  "functions": {
+    "api/proxy.js": { "maxDuration": 60 }
+  }
+}

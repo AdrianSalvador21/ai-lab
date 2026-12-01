@@ -1,0 +1,135 @@
+// Synthetic demo data only — no real people, CVs or companies. Salaries are fictitious numbers.
+// Formats mirror what Candidates-Java returns: dates as yyyy-MM-dd strings, currentSalary as a Double.
+// Shapes mirror the motor's VacancyDTO / CandidateDTO (EvaluateCandidateService).
+// `expectedFit` documents the intent of each candidate and is never sent to a model.
+
+export const DEMO_VACANCIES = [
+  {
+    id: 'vac-1',
+    title: 'Desarrollador Backend Java',
+    seniority: 'Senior',
+    skills: [
+      { name: 'Java', required: true },
+      { name: 'Spring Boot', required: true },
+      { name: 'SQL', required: true },
+      { name: 'Microservicios', required: true },
+      { name: 'Docker', required: false },
+      { name: 'AWS', required: false },
+      { name: 'Kafka', required: false },
+    ],
+  },
+  {
+    id: 'vac-2',
+    title: 'Analista de Datos',
+    seniority: 'Semi Senior',
+    skills: [
+      { name: 'SQL', required: true },
+      { name: 'Python', required: true },
+      { name: 'Power BI', required: true },
+      { name: 'Estadística', required: false },
+      { name: 'Spark', required: false },
+    ],
+  },
+  {
+    id: 'vac-3',
+    title: 'QA Automation',
+    seniority: 'Junior',
+    skills: [
+      { name: 'Selenium', required: true },
+      { name: 'Java', required: true },
+      { name: 'Pruebas funcionales', required: true },
+      { name: 'Cypress', required: false },
+      { name: 'Postman', required: false },
+    ],
+  },
+];
+
+export const DEMO_CANDIDATES = [
+  {
+    id: 'cand-1',
+    expectedFit: { 'vac-1': 'alto', 'vac-2': 'bajo', 'vac-3': 'medio' },
+    firstName: 'Candidato',
+    lastName: 'Demo 1',
+    position: 'Backend Developer',
+    description: 'Desarrollador backend con 7 años construyendo APIs y microservicios en Java para comercio electrónico.',
+    previousJobs: [
+      { position: 'Backend Developer Sr', employer: 'Empresa Demo A', startDate: '2021-02-01', endDate: '2026-08-01', description: 'Diseño de microservicios con Spring Boot, Kafka y PostgreSQL; despliegue en AWS con Docker.' },
+      { position: 'Desarrollador Java', employer: 'Empresa Demo B', startDate: '2018-01-01', endDate: '2021-01-01', description: 'Mantenimiento de un monolito Java EE y migración de módulos a Spring Boot.' },
+    ],
+    educations: [{ categoryName: 'Licenciatura', name: 'Ingeniería en Sistemas', school: 'Universidad Demo', endDate: '2017-06-30' }],
+    courses: [{ name: 'AWS Cloud Practitioner', description: 'Fundamentos de servicios en la nube' }],
+    languages: [{ languageName: 'Inglés', langLevelName: 'Avanzado' }],
+    skills: [{ name: 'Java' }, { name: 'Spring Boot' }, { name: 'SQL' }, { name: 'Microservicios' }, { name: 'Docker' }, { name: 'AWS' }, { name: 'Kafka' }],
+    jobSeniority: 'Senior',
+    currentSalary: 62000,
+  },
+  {
+    id: 'cand-2',
+    expectedFit: { 'vac-1': 'medio-alto', 'vac-2': 'bajo', 'vac-3': 'medio' },
+    firstName: 'Candidato',
+    lastName: 'Demo 2',
+    position: 'Backend Developer',
+    description: 'Desarrolladora con 3 años en Java y Spring Boot, enfocada en servicios REST y bases de datos relacionales.',
+    previousJobs: [
+      { position: 'Backend Developer', employer: 'Empresa Demo C', startDate: '2023-03-01', endDate: '2026-09-01', description: 'Servicios REST con Spring Boot y MySQL; pruebas con JUnit.' },
+    ],
+    educations: [{ categoryName: 'Licenciatura', name: 'Ingeniería en Computación', school: 'Instituto Demo', endDate: '2022-06-30' }],
+    courses: [{ name: 'Docker esencial', description: 'Contenedores para desarrollo' }],
+    languages: [{ languageName: 'Inglés', langLevelName: 'Intermedio' }],
+    skills: [{ name: 'Java' }, { name: 'Spring Boot' }, { name: 'SQL' }, { name: 'Docker' }],
+    jobSeniority: 'Semi Senior',
+    currentSalary: 38000,
+  },
+  {
+    id: 'cand-3',
+    expectedFit: { 'vac-1': 'medio', 'vac-2': 'bajo', 'vac-3': 'medio' },
+    firstName: 'Candidato',
+    lastName: 'Demo 3',
+    position: 'Full Stack Developer',
+    description: 'Desarrollador full stack con 4 años en Node.js y React; experiencia previa breve con Java.',
+    previousJobs: [
+      { position: 'Full Stack Developer', employer: 'Empresa Demo D', startDate: '2022-06-01', endDate: '2026-07-01', description: 'Aplicaciones web con React y APIs en Node.js; algunas integraciones con servicios Java.' },
+      { position: 'Desarrollador Jr', employer: 'Empresa Demo E', startDate: '2021-01-01', endDate: '2022-05-01', description: 'Soporte a aplicaciones Java y consultas SQL.' },
+    ],
+    educations: [{ categoryName: 'Ingeniería', name: 'Ingeniería en Software', school: 'Universidad Demo', endDate: '2020-06-30' }],
+    courses: [],
+    languages: [{ languageName: 'Inglés', langLevelName: 'Avanzado' }],
+    skills: [{ name: 'JavaScript' }, { name: 'React' }, { name: 'Node.js' }, { name: 'SQL' }, { name: 'Java' }],
+    jobSeniority: 'Semi Senior',
+    currentSalary: 45000,
+  },
+  {
+    id: 'cand-4',
+    expectedFit: { 'vac-1': 'bajo', 'vac-2': 'alto', 'vac-3': 'bajo' },
+    firstName: 'Candidato',
+    lastName: 'Demo 4',
+    position: 'Analista de Datos',
+    description: 'Analista con 5 años creando tableros y modelos de datos para áreas comerciales.',
+    previousJobs: [
+      { position: 'Analista de Datos', employer: 'Empresa Demo F', startDate: '2021-04-01', endDate: '2026-09-01', description: 'Tableros en Power BI, consultas SQL y automatización de reportes con Python.' },
+    ],
+    educations: [{ categoryName: 'Licenciatura', name: 'Actuaría', school: 'Universidad Demo', endDate: '2020-06-30' }],
+    courses: [{ name: 'Estadística aplicada', description: 'Inferencia y regresión' }],
+    languages: [{ languageName: 'Inglés', langLevelName: 'Intermedio' }],
+    skills: [{ name: 'SQL' }, { name: 'Python' }, { name: 'Power BI' }, { name: 'Estadística' }],
+    jobSeniority: 'Senior',
+    currentSalary: 41000,
+  },
+  {
+    id: 'cand-5',
+    expectedFit: { 'vac-1': 'bajo', 'vac-2': 'bajo', 'vac-3': 'bajo' },
+    firstName: 'Candidato',
+    lastName: 'Demo 5',
+    position: 'Diseñador UX',
+    description: 'Diseñadora UX con 2 años en investigación de usuarios y prototipos.',
+    previousJobs: [
+      { position: 'Diseñador UX Jr', employer: 'Empresa Demo G', startDate: '2024-08-01', endDate: '2026-09-01', description: 'Entrevistas con usuarios, flujos y prototipos en Figma.' },
+    ],
+    educations: [{ categoryName: 'Licenciatura', name: 'Diseño Gráfico', school: 'Escuela Demo', endDate: '2024-06-30' }],
+    courses: [{ name: 'Diseño de interacción', description: 'Patrones de interfaz' }],
+    languages: [{ languageName: 'Inglés', langLevelName: 'Básico' }],
+    skills: [{ name: 'Figma' }, { name: 'Investigación de usuarios' }, { name: 'Prototipado' }],
+    jobSeniority: 'Junior',
+    currentSalary: 22000,
+  },
+];

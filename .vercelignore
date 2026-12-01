@@ -1,0 +1,6 @@
+# Never upload local credentials or build output. Provider keys are entered by each viewer in Ajustes.
+.env
+.env.local
+.env.*.local
+node_modules
+dist

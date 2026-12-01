@@ -1,0 +1,101 @@
+{
+  "firstName": "Eudora",
+  "lastName": "Téllez Armenta",
+  "email": "eudora.tellez@example.com",
+  "phone": null,
+  "position": "Scrum Master",
+  "description": "Tengo más de cinco años como Scrum Master en equipos de software. Mi experiencia en pruebas me ayuda a detectar dónde se atasca una entrega. Trabajo con el equipo para acordar un cambio pequeño y revisar en la siguiente retrospectiva si funcionó.",
+  "location": "Querétaro, México",
+  "state": "Querétaro",
+  "address": {
+    "country": "México",
+    "state": "Querétaro",
+    "city": "Querétaro",
+    "name": null,
+    "description": null,
+    "zipCode": null
+  },
+  "currentSalary": null,
+  "currentSalaryCurrencyId": null,
+  "salaryMin": null,
+  "salaryMax": null,
+  "currency": null,
+  "externalLink": null,
+  "externalId": null,
+  "previousJobs": [
+    {
+      "position": "Scrum Master",
+      "employer": "Bruma Sistemas",
+      "startDate": "2023-03-01",
+      "endDate": null,
+      "description": "Acompaño a dos equipos que desarrollan el portal de embarques y la API de rastreo. Durante la planificación, los ayudo a identificar dependencias y acordar un objetivo de sprint que puedan verificar en la revisión. Al revisar el tablero de Jira, detectamos que las historias se acumulaban antes de pruebas. Facilité un acuerdo entre desarrollo y QA para probar entregas más pequeñas. En tres meses, la mediana de espera bajó de cuatro a dos días. Invité a personal de almacén a las revisiones de sprint. Sus ejemplos de embarques parciales ayudaron al Product Owner a priorizar una corrección en el rastreo.",
+      "sectorId": 1005200001,
+      "sectorName": "Tecnología"
+    },
+    {
+      "position": "Scrum Master",
+      "employer": "Taller Digital Sabino",
+      "startDate": "2021-07-01",
+      "endDate": "2023-02-01",
+      "description": "Facilité retrospectivas para un equipo de siete personas. Cuando las incidencias de soporte empezaron a desplazar el trabajo previsto, acordamos una guardia rotativa y revisamos su impacto durante tres sprints. Trabajé con la Product Owner y el equipo para dividir la función de devoluciones en entregas pequeñas. La primera versión permitió al personal de tienda registrar la solicitud mientras se desarrollaba el reembolso automático.",
+      "sectorId": 1005200036,
+      "sectorName": "Otro"
+    }
+  ],
+  "educations": [
+    {
+      "name": "Ingeniería en Sistemas Computacionales",
+      "description": "Ingeniería en Sistemas Computacionales",
+      "school": "Instituto Tecnológico de Querétaro",
+      "typeId": 1001900003,
+      "categoryName": "Licenciatura",
+      "startDate": null,
+      "endDate": null,
+      "certificateNumber": null,
+      "validityDate": null,
+      "hasCertificate": false
+    }
+  ],
+  "courses": [
+    {
+      "name": "Professional Scrum Master I (PSM I)",
+      "description": "Professional Scrum Master I (PSM I)",
+      "school": "Scrum.org",
+      "typeId": 1001900001,
+      "categoryName": "Certificación",
+      "startDate": null,
+      "endDate": "2021-01-01",
+      "certificateNumber": null,
+      "validityDate": null,
+      "hasCertificate": true
+    }
+  ],
+  "skills": [
+    { "name": "Jira", "description": "seguimiento de bloqueos y tiempos de ciclo", "categoryId": 1001100001, "categoryName": "Competencias técnicas", "skillLevelPercentage": 1 },
+    { "name": "Confluence", "description": "acuerdos de equipo", "categoryId": 1001100001, "categoryName": "Competencias técnicas", "skillLevelPercentage": 1 },
+    { "name": "Miro", "description": "talleres de refinamiento y retrospectivas", "categoryId": 1001100001, "categoryName": "Competencias técnicas", "skillLevelPercentage": 1 },
+    { "name": "Scrum", "description": null, "categoryId": 1001100001, "categoryName": "Competencias técnicas", "skillLevelPercentage": 1 },
+    { "name": "planificación", "description": null, "categoryId": 1001100001, "categoryName": "Competencias técnicas", "skillLevelPercentage": 1 },
+    { "name": "revisiones de sprint", "description": null, "categoryId": 1001100001, "categoryName": "Competencias técnicas", "skillLevelPercentage": 1 },
+    { "name": "retrospectivas", "description": null, "categoryId": 1001100001, "categoryName": "Competencias técnicas", "skillLevelPercentage": 1 },
+    { "name": "refinamiento", "description": null, "categoryId": 1001100001, "categoryName": "Competencias técnicas", "skillLevelPercentage": 1 }
+  ],
+  "languages": [
+    {
+      "languageId": 2,
+      "languageName": "Español",
+      "languageDescription": "Español",
+      "langLevelId": 6,
+      "langLevelName": "C2",
+      "langLevelDescription": "Nativo:Su nivel oral y escrito es equivalente al de un hablante nativo. Es capaz de redactar y comprender textos de cualquier tipo con total precisión, así como de expresarse de manera fluida, espontánea y eficaz en cualquier contexto, adaptando su lenguaje de forma adecuada a cada situación."
+    },
+    {
+      "languageId": 1,
+      "languageName": "Inglés",
+      "languageDescription": "Inglés",
+      "langLevelId": 4,
+      "langLevelName": "B2",
+      "langLevelDescription": "Intermedio Avanzado:Es capaz de comprender las ideas principales de textos complejos relacionados con su campo de especialización, interactuar con fluidez y espontaneidad con hablantes nativos en el entorno laboral, y producir textos claros y detallados defendiendo sus puntos de vista de manera argumentada."
+    }
+  ]
+}

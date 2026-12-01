@@ -1,0 +1,6 @@
+// GENERATED — do not edit by hand.
+// Verbatim copy of src/main/resources/prompts/evaluation-template.txt from
+// stratis-motor-ai-automation-be-java @ b228f80 (git blob, LF line endings).
+// The literal {{ / }} are intentional: Java's String.replace never unescapes them,
+// so OpenAI receives them exactly like this in production.
+export const EVALUATION_TEMPLATE = "Evalúa este CV contra los criterios de vacante y responde SOLO en JSON válido:\n\nCRITERIOS: {criteria_text}\n\nCV: {resume_text}\n\nResponde con este JSON exacto:\n{{\n  \"overall_score\": <0-100>,\n  \"category\": \"<EXCELENTE|BUENO|PROMEDIO|BAJO_PROMEDIO|DEFICIENTE>\",\n  \"criteria_match\": {{\n    \"required_skills\": <0-100>,\n    \"experience_level\": <0-100>,\n    \"english_level_match\": <0-100>,\n    \"education_requirements\": <0-100>,\n    \"preferred_skills\": <0-100>\n  }},\n  \"detailed_analysis\": {{\n    \"strengths\": [\"fortaleza 1\", \"fortaleza 2\"],\n    \"weaknesses\": [\"debilidad 1\", \"debilidad 2\"],\n    \"recommendations\": \"recomendaciones breves\"\n  }},\n  \"key_highlights\": [\"punto clave 1\", \"punto clave 2\"],\n  \"red_flags\": [\"señal de alerta si existe\"]\n}}\n\n¡RECUERDA! Toda tu respuesta debe estar completamente en español, especialmente las fortalezas, debilidades, recomendaciones y puntos destacados.\n";
